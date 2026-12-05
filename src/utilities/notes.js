@@ -47,6 +47,7 @@ export function importNotes(data, id, parentId = null, notes = {}) {
     ...notes,
     ...childNotes,
     [id]: {
+      ...(typeof note.addFirst === 'boolean' && { addFirst: note.addFirst }),
       at: note.at,
       children,
       color: note.color,

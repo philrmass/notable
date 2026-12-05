@@ -33,13 +33,15 @@ export default function Edit({
   const [toFirst, setToFirst] = useState(null);
   const [scrollId, setScrollId] = useState();
   const hasToFirst = typeof toFirst === 'boolean';
-  const showFirst = toFirst || !hasToFirst;
+  const showFirst = toFirst === true;
+
+  const parentAddFirst = notes[parentId]?.addFirst;
 
   useEffect(() => {
     if (!existing) {
-      setToFirst(lastToFirst);
+      setToFirst(parentAddFirst ?? lastToFirst);
     }
-  }, [id, existing, lastToFirst]);
+  }, [id, existing, parentAddFirst, lastToFirst]);
 
   useEffect(() => {
     if (existing) {

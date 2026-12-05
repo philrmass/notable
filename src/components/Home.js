@@ -163,7 +163,7 @@ export default function Home() {
   const saveNote = (note, toFirst, sid) => {
     setScrollId(sid);
     checkMonthlySave();
-    updateNote(setNotes, parentId, note, toFirst);
+    updateNote(setNotes, parentId, note, toFirst, true);
     setDeletedNote(null);
   };
 

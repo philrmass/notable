@@ -119,18 +119,28 @@ function updateChildren(children, id, index, toFirst) {
   return (toFirst ? [id, ...children] : [...children, id]);
 }
 
-export function updateNote(setNotes, parentId, note, toFirst) {
+function getAddFirst(parent, isNew, toFirst, saveAddFirst) {
+  if (saveAddFirst && isNew) {
+    return typeof toFirst === 'boolean' ? toFirst : false;
+  }
+
+  return parent.addFirst;
+}
+
+export function updateNote(setNotes, parentId, note, toFirst, saveAddFirst = false) {
   setNotes((lastNotes) => {
     const pid = parentId !== note.id ? parentId : note.parentId;
     const parent = lastNotes[pid];
     const index = parent.children.findIndex((id) => id === note.id);
     const children = updateChildren(parent.children, note.id, index, toFirst);
+    const addFirst = getAddFirst(parent, index === -1, toFirst, saveAddFirst);
 
     return {
       ...lastNotes,
       [pid]: {
         ...parent,
         children,
+        ...(typeof addFirst === 'boolean' && { addFirst }),
       },
       [note.id]: {
         ...note,
